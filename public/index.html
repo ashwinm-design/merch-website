@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Volt | Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="../src/styles/main.css" />
+  <link rel="stylesheet" href="../src/styles/layout.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+</head>
+
+<body data-page="home">
+  <!-- PARTICLE CANVAS -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="site-header glass sticky">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Volt</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="product.html" class="nav-link">Products</a>
+        <a href="cart.html" class="nav-link nav-cart">
+          Cart <span id="cart-count" class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO (SYNCED WITH LANDING) -->
+  <section class="landing-hero section">
+    <div class="landing-content reveal">
+
+      <div class="landing-logo">
+        ⚡ <span>Volt</span>
+      </div>
+
+      <h1>Wear the Power. Feel the Energy.</h1>
+      <p class="landing-subtitle">
+        Premium streetwear inspired by lightning, code & bold culture.
+      </p>
+
+      <div class="landing-cta">
+        <a href="product.html" class="btn primary">Shop Now</a>
+        <a href="#featured" class="btn ghost">Featured</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS  -->
+  <section id="featured" class="section">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2>Featured Drops</h2>
+        <p>Hand-picked from our latest collection.</p>
+      </header>
+
+      <div id="featured-grid" class="product-grid reveal delay-1"></div>
+
+      <div class="section-footer reveal delay-2">
+        <a href="product.html" class="btn primary">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <section class="info-strip section">
+    <div class="container info-strip-grid reveal">
+      <div class="info-pill">⚡ Exclusive Designs</div>
+      <div class="info-pill">🚚 Fast Delivery</div>
+      <div class="info-pill">⭐ Premium Quality</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Volt</p>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="../src/js/store.js"></script>
+  <script src="../src/js/ui.js"></script>
+  <script src="../src/js/main.js"></script>
+
+  <!-- PARTICLE SCRIPT -->
+  <script>
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const particles = Array.from({ length: 80 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 1,
+      vx: Math.random() * 0.6 - 0.3,
+      vy: Math.random() * 0.6 - 0.3
+    }));
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,221,51,0.7)";
+
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+
+  <!-- FEATURED PRODUCT SYNC -->
+  <script>
+    async function loadFeaturedProducts() {
+      const grid = document.getElementById("featured-grid");
+      const res = await fetch("../src/data/products.json");
+      const products = await res.json();
+
+      products.slice(0, 4).forEach(p => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-image-wrap">
+            <img src="../src/assets/images/${product.image}" alt="${product.name}">
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+          </div>
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="product-category">${p.category}</p>
+            <div class="product-bottom">
+              <span class="product-price">₹${p.price}</span>
+              <button class="btn secondary">Add</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    loadFeaturedProducts();
+  </script>
+
+</body>
+</html>

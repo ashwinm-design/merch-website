@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Volt | Cart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../src/styles/main.css" />
+  <link rel="stylesheet" href="../src/styles/layout.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+</head>
+<body data-page="cart">
+  <header class="site-header glass sticky">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Thunder Merch</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="product.html" class="nav-link">Products</a>
+        <a href="cart.html" class="nav-link nav-cart active">
+          Cart
+          <span id="cart-count" class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container cart-layout reveal">
+      <section class="cart-items">
+        <h2>Your Cart</h2>
+        <div id="cart-empty" class="cart-empty hidden">
+          <p>Your cart is empty.</p>
+          <a href="product.html" class="btn primary">Go to Products</a>
+        </div>
+        <div id="cart-list">
+          
+        </div>
+      </section>
+
+      <aside class="cart-summary glass">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Items</span>
+          <span id="summary-items">0</span>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="summary-shipping">₹0</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="summary-total">₹0</span>
+        </div>
+
+        <button id="clear-cart" class="btn ghost full-width">
+          Clear Cart
+        </button>
+        <a href="checkout.html" class="btn primary full-width">
+          Proceed to Checkout
+        </a>
+        <a href="product.html" class="btn text full-width">
+          Continue Shopping
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Thunder Merch.</p>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="../src/js/store.js"></script>
+  <script src="../src/js/ui.js"></script>
+  <script src="../src/js/main.js"></script>
+  <script src="../src/js/cart.js"></script>
+</body>
+</html>

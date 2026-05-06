@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Volt | Welcome</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="../src/styles/main.css" />
+  <link rel="stylesheet" href="../src/styles/layout.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+
+  <style>
+    .landing-hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .landing-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at center,
+        rgba(255, 221, 51, 0.18),
+        transparent 60%
+      );
+      z-index: 0;
+    }
+
+    .landing-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .landing-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      animation: glowPulse 1.5s infinite alternate;
+    }
+
+    .landing-logo span {
+      background: linear-gradient(90deg, #ffdd33, #ffffff);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 22px rgba(255, 221, 51, 0.9);
+    }
+
+    .landing-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .landing-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .features {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .feature-card {
+      padding: 1.3rem 1.1rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.65);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-card span {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 0 18px rgba(255, 221, 51, 0.7);
+    }
+
+    .feature-card h3 {
+      margin: 0.3rem 0;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @keyframes glowPulse {
+      from {
+        text-shadow: 0 0 12px rgba(255, 221, 51, 0.6);
+      }
+      to {
+        text-shadow: 0 0 30px rgba(255, 221, 51, 1);
+      }
+    }
+
+    .enter-hint {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="landing-hero">
+    <div class="landing-content reveal reveal-visible">
+
+      <div class="landing-logo">
+        ⚡ <span>Volt</span>
+      </div>
+
+      <h1>Wear the Power. Feel the Energy.</h1>
+      <p class="landing-subtitle">
+        Streetwear inspired by lightning, code, and bold culture.  
+        Limited drops. High voltage designs.
+      </p>
+
+      <div class="landing-cta">
+        <a href="index.html" class="btn primary">Enter Store</a>
+        <a href="product.html" class="btn ghost">Browse Products</a>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <span>⚡</span>
+          <h3>Glow Designs</h3>
+          <p>Neon & lightning-inspired prints.</p>
+        </div>
+
+        <div class="feature-card">
+          <span>🚚</span>
+          <h3>Fast Delivery</h3>
+          <p>Quick shipping across India.</p>
+        </div>
+
+        <div class="feature-card">
+          <span>⭐</span>
+          <h3>Premium Quality</h3>
+          <p>Soft fabric, premium stitching.</p>
+        </div>
+
+        <div class="feature-card">
+          <span>🔥</span>
+          <h3>Limited Drops</h3>
+          <p>Small-batch exclusive merch.</p>
+        </div>
+      </div>
+
+      <p class="enter-hint">
+        Scroll down or click Enter to start shopping.
+      </p>
+
+    </div>
+  </section>
+
+  <script>
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      const content = document.querySelector(".landing-content");
+      content.classList.add("reveal-visible");
+    });
+  </script>
+</body>
+</html>
+<body data-page="landing">
+  <header class="site-header glass sticky">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Volt</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="product.html" class="nav-link">Products</a>
+        <a href="cart.html" class="nav-link nav-cart">
+          Cart
+          <span id="cart-count" class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+</body>
+
+

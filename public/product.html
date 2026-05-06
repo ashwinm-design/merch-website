@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Volt | Products</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../src/styles/main.css" />
+  <link rel="stylesheet" href="../src/styles/layout.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+</head>
+<body data-page="products">
+  <header class="site-header glass sticky">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Volt</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="product.html" class="nav-link active">Products</a>
+        <a href="cart.html" class="nav-link nav-cart">
+          Cart
+          <span id="cart-count" class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2>All Products</h2>
+        <p>Filter, search and find your next favorite fit.</p>
+      </header>
+
+      <div class="product-toolbar reveal delay-1">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search by name or tag..."
+          class="input"
+        />
+        <select id="category-filter" class="input">
+          <option value="all">All categories</option>
+        </select>
+        <select id="sort-select" class="input">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div id="product-grid" class="product-grid reveal delay-2">
+        
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Volt.</p>
+      <div class="footer-links">
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="../src/js/store.js"></script>
+  <script src="../src/js/ui.js"></script>
+  <script src="../src/js/main.js"></script>
+</body>
+</html>

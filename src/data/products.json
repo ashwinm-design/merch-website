@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Volt Classic T-Shirt",
+    "description": "A comfortable and stylish classic t-shirt made from 100% cotton.",
+    "price": 799,
+    "category": "Apparel",
+    "image": "../src/assets/images/tshirt.png"
+  },
+  {
+    "id": 2,
+    "name": "Volt Stylish Hoodie",
+    "description": "A warm and cozy hoodie perfect for chilly days.",
+    "price": 1599,
+    "category": "Apparel",
+    "image": "../src/assets/images/hoodie.png"
+  },
+  {
+    "id": 3,
+    "name": "Volt Trendy Cap",
+    "description": "A trendy cap to complete your casual look.",
+    "price": 499,
+    "category": "Accessories",
+    "image": "../src/assets/images/cap.png"
+  },
+  {
+    "id": 4,
+    "name": "Volt Classic Sneakers",
+    "description": "Comfortable sneakers for everyday wear.",
+    "price": 2499,
+    "category": "Footwear",
+    "image": "../src/assets/images/sneakers.png"
+  },
+  {
+    "id": 5,
+    "name": "Volt Leather Wallet",
+    "description": "A sleek leather wallet with multiple card slots.",
+    "price": 899,
+    "category": "Accessories",
+    "image": "../src/assets/images/wallet.png"
+  },
+  {
+    "id": 6,
+    "name": "Volt Stylish Backpack",
+    "description": "A spacious backpack for all your essentials.",
+    "price": 1399,
+    "category": "Accessories",
+    "image": "../src/assets/images/bag.png"
+  }
+]

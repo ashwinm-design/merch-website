@@ -1,0 +1,29 @@
+{
+  "name": "volt",
+  "displayName": "Volt",
+  "version": "1.0.0",
+  "description": "An e-commerce website for modern merchandise.",
+  "main": "src/js/main.js",
+  "scripts": {
+    "start": "live-server public",
+    "build": "echo 'Build step not defined'",
+    "test": "echo 'No tests defined'"
+  },
+  "keywords": [
+    "e-commerce",
+    "merchandise",
+    "shopping",
+    "website"
+  ],
+  "author": "Ashwin Manoj",
+  "license": "MIT",
+  "dependencies": {
+    "live-server": "^1.2.1"
+  },
+  "devDependencies": {},
+  "homepage": "https://yourwebsite.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/merch-website.git"
+  }
+}
